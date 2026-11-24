@@ -1,14 +1,2 @@
-# Bỏ qua file .env (và cả .evn nếu có) ở mọi thư mục con
-.env
-.evn
-.env.*
-!.env.example
-
 # Bỏ qua đúng file config.js ở assets/js
 assets/js/config.js
-
-# Thư mục & file hệ thống phổ biến
-backend/node_modules/
-node_modules/
-.DS_Store
-Thumbs.db
