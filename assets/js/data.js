@@ -5,7 +5,7 @@ const configuredServerUrl = (typeof CONFIG !== 'undefined' && CONFIG.SERVER_URL)
     ? CONFIG.SERVER_URL 
     : (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1' 
         ? 'http://localhost:3000' 
-        : 'https://api.pvincons.cloud');
+        : 'https://api.pvincons.com');
 
 let DATA_SERVER_API = localStorage.getItem('cde_api_url') || configuredServerUrl;
 
@@ -125,6 +125,26 @@ function toggleTheme() {
     applyTheme(newTheme);
     localStorage.setItem(CDE_THEME_KEY, newTheme);
     initThemeUI();
+}
+
+function toggleDataSidebar() {
+    const sidebar = document.getElementById('dataSidebar');
+    const toggle = document.getElementById('sidebarToggle');
+    const backdrop = document.querySelector('.sidebar-backdrop');
+    if (!sidebar || !toggle || !backdrop) return;
+    const isOpen = sidebar.classList.toggle('is-open');
+    backdrop.classList.toggle('is-visible', isOpen);
+    toggle.setAttribute('aria-expanded', String(isOpen));
+}
+
+function closeDataSidebar() {
+    const sidebar = document.getElementById('dataSidebar');
+    const toggle = document.getElementById('sidebarToggle');
+    const backdrop = document.querySelector('.sidebar-backdrop');
+    if (!sidebar || !toggle || !backdrop) return;
+    sidebar.classList.remove('is-open');
+    backdrop.classList.remove('is-visible');
+    toggle.setAttribute('aria-expanded', 'false');
 }
 
 function initThemeUI() {
