@@ -1174,12 +1174,30 @@
             display: inline-flex;
             align-items: center;
             justify-content: center;
-            border: 1px solid rgba(245, 158, 11, 0.42);
+            border: 1px solid rgba(245, 158, 11, 0.5);
             border-radius: 50%;
-            background: rgba(245, 158, 11, 0.1);
+            background: rgba(245, 158, 11, 0.12);
             color: #fbbf24;
             font-size: 11px;
             animation: lock-breathe 1.8s ease-in-out infinite;
+        }
+
+        .cloud-card.permission-locked {
+            background: #30343a;
+            border: 1px dashed rgba(245, 158, 11, 0.5);
+            cursor: not-allowed;
+            pointer-events: none;
+        }
+
+        body.light .cloud-card.permission-locked {
+            background: #30343a;
+            border-color: rgba(245, 158, 11, 0.5);
+        }
+
+        .cloud-card.permission-locked h3,
+        .cloud-card.permission-locked p,
+        .cloud-card.permission-locked .feature-status {
+            color: #cbd5e1;
         }
 
         @keyframes lock-breathe {
@@ -1192,7 +1210,7 @@
             50% {
                 opacity: 1;
                 transform: scale(1);
-                box-shadow: 0 0 10px rgba(245, 158, 11, 0.3);
+                box-shadow: 0 0 10px rgba(245, 158, 11, 0.36);
             }
         }
 

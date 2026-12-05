@@ -33,11 +33,9 @@ function lockCardItem(cardId) {
     const card = document.getElementById(cardId);
 
     if (card) {
-        card.style.opacity = '0.75';
-        card.style.border = '1px dashed rgba(245, 158, 11, 0.4)';
-        card.style.pointerEvents = 'none';
-        card.style.cursor = 'not-allowed';
+        card.classList.add('permission-locked');
         card.removeAttribute('href');
+        card.setAttribute('aria-disabled', 'true');
         card.setAttribute('title', 'Khu vực giới hạn theo phân quyền dự án ISO 19650');
         setPermissionLockIcon(card.querySelector('.feature-status i'));
     }
@@ -55,13 +53,9 @@ function lockButtonItem(btnId, iconId) {
     const icon = document.getElementById(iconId) || (btn && btn.querySelector('.feature-status i'));
 
     if (btn) {
-        btn.style.opacity = '0.75';
-        btn.style.background = 'rgba(15, 23, 42, 0.8)';
-        btn.style.border = '1px dashed rgba(245, 158, 11, 0.4)';
-        btn.style.boxShadow = 'none';
-        btn.style.pointerEvents = 'none';
-        btn.style.cursor = 'not-allowed';
+        btn.classList.add('permission-locked');
         btn.removeAttribute('href');
+        btn.setAttribute('aria-disabled', 'true');
         btn.setAttribute('title', 'Khu vực giới hạn theo phân quyền dự án ISO 19650');
     }
 
