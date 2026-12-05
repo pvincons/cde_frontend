@@ -55,44 +55,12 @@
     </script>
 </head>
 
-<body class="data-app">
+<body class="min-h-screen p-3 sm:p-4 md:p-8 flex flex-col justify-between">
 
     <div id="rowMenu" class="hidden" role="menu"></div>
 
-    <header class="app-topbar">
-        <button id="sidebarToggle" class="sidebar-toggle" type="button" onclick="toggleDataSidebar()"
-            aria-label="Mở menu điều hướng" aria-controls="dataSidebar" aria-expanded="false">
-            <i class="fa-solid fa-bars"></i>
-        </button>
-        <a href="./index.html" class="app-brand" aria-label="PV INCONS CDE - Trang tổng quan">
-            <span class="app-brand__mark"><i class="fa-solid fa-cubes-stacked"></i></span>
-            <span class="app-brand__name">PV INCONS <small>CDE CLOUD</small></span>
-        </a>
-        <div class="topbar-divider"></div>
-        <div class="topbar-crumb"><span>Workspace</span><i class="fa-solid fa-chevron-right"></i><strong>Dữ liệu</strong></div>
-        <div class="topbar-spacer"></div>
-        <div class="topbar-status"><span></span> BIM / VDC Workspace</div>
-    </header>
-
-    <div class="data-app-shell">
-        <button class="sidebar-backdrop" type="button" onclick="closeDataSidebar()" aria-label="Đóng menu"></button>
-        <aside id="dataSidebar" class="data-sidebar" aria-label="Điều hướng workspace">
-            <p class="sidebar-section-label">MY WORKSPACE</p>
-            <nav class="sidebar-nav">
-                <a href="./index.html" onclick="closeDataSidebar()"><i class="fa-solid fa-house"></i><span>Tổng quan</span></a>
-                <a href="./data.html" class="is-active" aria-current="page" onclick="closeDataSidebar()"><i class="fa-solid fa-folder-open"></i><span>Dữ liệu CDE</span></a>
-                <a href="./viewer-ifc.html" onclick="closeDataSidebar()"><i class="fa-solid fa-cube"></i><span>Mô hình BIM</span></a>
-                <a href="./construction.html" onclick="closeDataSidebar()"><i class="fa-solid fa-helmet-safety"></i><span>Thi công</span></a>
-            </nav>
-            <div class="sidebar-bottom">
-                <div class="sidebar-bottom__icon"><i class="fa-solid fa-shield-halved"></i></div>
-                <div><strong>Không gian dự án</strong><span>Quản lý theo quyền truy cập</span></div>
-            </div>
-        </aside>
-
-        <div class="data-main-content">
     <!-- HEADER: tiêu đề + công cụ (hàng 1) | dung lượng + thao tác (hàng 2) -->
-    <header class="cde-header">
+    <header class="cde-header w-full max-w-6xl mx-auto">
 
         <!-- Hàng 1 -->
         <div class="cde-header__top">
@@ -171,7 +139,7 @@
         class="w-full max-w-6xl mx-auto hidden bg-slate-900/90 border border-[var(--border-color)] p-3 px-5 mb-4 rounded-xl flex flex-wrap items-center justify-between gap-3 text-xs shadow-xl">
         <div class="flex items-center gap-2 grow max-w-xl">
             <label class="text-slate-300 font-medium shrink-0">Server API URL:</label>
-            <input type="text" id="apiServerUrlInput" value="https://api.pvincons.com"
+            <input type="text" id="apiServerUrlInput" value="https://api.pvincons.cloud"
                 class="w-full px-3 py-1.5 bg-slate-800 border border-[var(--border-color)] rounded text-white text-xs focus:outline-none focus:border-blue-500 font-mono">
         </div>
         <div class="flex items-center gap-2">
@@ -241,7 +209,7 @@
                 <h4 class="text-sm font-bold text-white">Chưa kết nối tới Backend CDE Server</h4>
                 <p class="text-xs text-[var(--text-muted)] max-w-md mx-auto leading-relaxed">
                     Không thể kết nối đến <code class="text-rose-300 font-mono"
-                        id="currentApiDisplay">https://api.pvincons.com</code>. Vui lòng kiểm tra server.
+                        id="currentApiDisplay">https://api.pvincons.cloud</code>. Vui lòng kiểm tra server.
                 </p>
                 <div class="pt-2">
                     <button onclick="loadCDEFiles(currentPath)"
@@ -268,12 +236,10 @@
     </main>
 
     <footer
-        class="data-footer pt-4 mt-4 border-t border-[var(--border-color)] flex flex-col sm:flex-row justify-between items-center gap-2 text-xs text-[var(--text-muted)] text-center sm:text-left">
+        class="w-full max-w-6xl mx-auto pt-4 mt-4 border-t border-[var(--border-color)] flex flex-col sm:flex-row justify-between items-center gap-2 text-xs text-[var(--text-muted)] text-center sm:text-left">
         <div>&copy; 2026 PV INCONS Enterprise Workspace. CDE Data Engine Pro.</div>
         <div>BIM/VDC Standard v2.6.0 Pro</div>
     </footer>
-        </div>
-    </div>
 
     <div id="fileMetadataModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/80 p-3 sm:p-6"
         role="dialog" aria-modal="true" aria-labelledby="fileMetadataTitle"

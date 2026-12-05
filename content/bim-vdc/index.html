@@ -290,309 +290,1068 @@
                 animation: none;
             }
         }
+
+        /* Lumion Cloud-inspired workspace shell */
+        body.dark,
+        body.light {
+            background: #070c14;
+            background-image: none;
+            color: #edf3fa;
+        }
+
+        body.light {
+            background: #edf2f7;
+            color: #172033;
+        }
+
+        :root {
+            --sidebar-width: clamp(215px, 12.2vw, 250px);
+        }
+
+        .workspace-shell {
+            min-height: 100vh;
+            padding: 84px 18px 18px calc(var(--sidebar-width) + 18px);
+        }
+
+        .cloud-sidebar {
+            position: fixed;
+            z-index: 50;
+            top: 60px;
+            bottom: 0;
+            left: 0;
+            width: var(--sidebar-width);
+            display: flex;
+            flex-direction: column;
+            border-right: 1px solid rgba(148, 163, 184, 0.12);
+            background: #0b111a;
+            padding: 17px 0 14px 24px;
+            transition:
+                width 0.32s cubic-bezier(0.4, 0, 0.2, 1),
+                padding 0.32s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .cloud-sidebar.collapsed {
+            width: 64px;
+            align-items: center;
+            padding-left: 8px;
+            padding-right: 8px;
+        }
+
+        .sidebar-collapse-btn {
+            position: absolute;
+            right: -10px;
+            top: 16px;
+            width: 20px;
+            height: 20px;
+            border: 0;
+            border-radius: 4px;
+            background: #3b3b3b;
+            color: #f8fafc;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            z-index: 60;
+            box-shadow: none;
+            font-size: 10px;
+            transition: background-color 0.18s ease;
+        }
+
+        .sidebar-collapse-btn:hover {
+            background: #505050;
+        }
+
+        body.light .sidebar-collapse-btn {
+            background: #fff;
+            color: #334155;
+            box-shadow: 0 1px 3px rgba(15, 23, 42, 0.16);
+        }
+
+        .cloud-sidebar.collapsed .cloud-brand {
+            width: 48px;
+            justify-content: center;
+            padding-left: 0;
+            padding-right: 0;
+        }
+
+        .cloud-sidebar.collapsed .sidebar-label {
+            width: 100%;
+            height: 13px;
+            overflow: hidden;
+            font-size: 0;
+            line-height: 13px;
+            margin-left: 0;
+            margin-right: 0;
+            opacity: 0;
+        }
+
+        .cloud-sidebar.collapsed .sidebar-menu {
+            width: 100%;
+            align-items: center;
+        }
+
+        .cloud-sidebar.collapsed .sidebar-link {
+            width: calc(100% + 16px);
+            margin-left: 0;
+            gap: 0;
+            justify-content: flex-start;
+            padding: 0 9px 0 23px;
+        }
+
+        .cloud-sidebar.collapsed .sidebar-link span {
+            max-width: 0;
+            opacity: 0;
+            transform: translateX(-8px);
+        }
+
+        .workspace-shell {
+            transition: padding-left 0.32s cubic-bezier(0.4, 0, 0.2, 1);
+            will-change: padding-left;
+        }
+
+        .workspace-shell.sidebar-collapsed {
+            padding-left: 82px;
+        }
+
+        body.light .cloud-sidebar {
+            background: #ffffff;
+            border-right-color: #dde5ef;
+        }
+
+        .cloud-brand {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            height: 42px;
+            padding: 0 7px 13px;
+            border-bottom: 1px solid rgba(148, 163, 184, 0.12);
+            font-weight: 800;
+            letter-spacing: -0.02em;
+        }
+
+        .cloud-brand-mark {
+            position: relative;
+            width: 28px;
+            height: 28px;
+            transform: rotate(45deg);
+        }
+
+        .cloud-brand-mark::before,
+        .cloud-brand-mark::after {
+            content: "";
+            position: absolute;
+            width: 13px;
+            height: 13px;
+        }
+
+        .cloud-brand-mark::before {
+            left: 0;
+            bottom: 0;
+            background: #55a9ff;
+            box-shadow: 14px -14px 0 #55a9ff;
+        }
+
+        .cloud-brand-mark::after {
+            right: 0;
+            bottom: 0;
+            background: #f39a45;
+            box-shadow: -14px -14px 0 #b9dcff;
+        }
+
+        .sidebar-menu {
+            display: flex;
+            flex-direction: column;
+            gap: 3px;
+            margin-top: 12px;
+        }
+
+        .cloud-sidebar > .sidebar-menu:first-of-type {
+            margin-top: 0;
+        }
+
+        .cloud-sidebar > .sidebar-menu:first-of-type > .sidebar-label:first-child {
+            margin: 0 0 10px;
+        }
+
+        .sidebar-label {
+            margin: 14px 9px 5px;
+            color: #64748b;
+            font-size: 13px;
+            font-weight: 700;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+        }
+
+        .sidebar-link {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            height: 38px;
+            min-height: 38px;
+            flex: 0 0 38px;
+            width: calc(100% + 24px);
+            margin-left: -24px;
+            padding: 0 9px 0 37px;
+            border: 1px solid transparent;
+            border-radius: 7px;
+            line-height: 18px;
+            color: #8f9bab;
+            font-size: 11px;
+            font-weight: 500;
+            text-decoration: none;
+            text-transform: uppercase;
+            overflow: hidden;
+            transition:
+                width 0.32s cubic-bezier(0.4, 0, 0.2, 1),
+                margin-left 0.32s cubic-bezier(0.4, 0, 0.2, 1),
+                padding 0.32s cubic-bezier(0.4, 0, 0.2, 1),
+                gap 0.32s cubic-bezier(0.4, 0, 0.2, 1),
+                background-color 0.18s ease,
+                color 0.18s ease;
+        }
+
+        .sidebar-link span {
+            display: inline-block;
+            max-width: 180px;
+            overflow: hidden;
+            white-space: nowrap;
+            opacity: 1;
+            transform: translateX(0);
+            transition:
+                max-width 0.32s cubic-bezier(0.4, 0, 0.2, 1),
+                opacity 0.24s ease,
+                transform 0.32s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .sidebar-link i {
+            width: 18px;
+            text-align: center;
+            color: #667386;
+            font-size: 14px;
+        }
+
+        .sidebar-link:hover,
+        .sidebar-link.active {
+            background: #111d2c;
+            color: #f8fafc;
+        }
+
+        .sidebar-link:hover {
+            border-color: transparent;
+            border-radius: 0;
+            box-shadow: none;
+        }
+
+        .sidebar-link.active {
+            position: relative;
+            border: 0;
+            border-radius: 0;
+            box-shadow: none;
+        }
+
+        .sidebar-link.active::after {
+            content: "";
+            position: absolute;
+            top: 0;
+            right: 0;
+            bottom: 0;
+            width: 2px;
+            background: #f8fafc;
+            box-shadow: 0 0 8px rgba(255, 255, 255, 0.35);
+        }
+
+        .sidebar-label {
+            text-transform: uppercase;
+            transition: opacity 0.24s ease;
+        }
+
+        body.light .sidebar-link:hover,
+        body.light .sidebar-link.active {
+            background: #eef4fb;
+            color: #1e293b;
+        }
+
+        .workspace-topbar {
+            position: fixed;
+            z-index: 70;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            border-bottom: 1px solid rgba(148, 163, 184, 0.12);
+            padding: 0 20px;
+            background: #0b111a;
+        }
+
+        body.light .workspace-topbar {
+            background: #fff;
+            border-bottom-color: #dde5ef;
+        }
+
+        .topbar-brand {
+            position: absolute;
+            left: 20px;
+            top: 0;
+            height: 60px;
+            width: 44px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .topbar-brand .cloud-brand-mark {
+            width: 36px;
+            height: 36px;
+            flex: 0 0 36px;
+        }
+
+        .workspace-title {
+            position: absolute;
+            left: calc(var(--sidebar-width) + 18px);
+            top: 0;
+            height: 60px;
+        }
+
+        .workspace-topbar.sidebar-collapsed .topbar-brand {
+            width: 44px;
+        }
+
+        .workspace-topbar.sidebar-collapsed .workspace-title {
+            left: 82px;
+        }
+
+        .workspace-title {
+            display: flex;
+            align-items: center;
+            gap: 11px;
+        }
+
+        .workspace-title h1 {
+            margin: 0;
+            font-size: 14px;
+            line-height: 1.2;
+            font-weight: 800;
+        }
+
+        .workspace-title p {
+            margin: 3px 0 0;
+            color: #7f8b9d;
+            font-size: 10px;
+        }
+
+        .workspace-actions {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .account-menu-wrap {
+            position: relative;
+            display: flex;
+            align-items: center;
+            padding-left: 12px;
+            border-left: 1px solid rgba(148, 163, 184, 0.28);
+        }
+
+        .account-menu {
+            position: absolute;
+            z-index: 130;
+            top: calc(100% + 10px);
+            right: 0;
+            width: 210px;
+            padding: 8px;
+            border: 1px solid rgba(148, 163, 184, 0.16);
+            border-radius: 10px;
+            background: #111923;
+            box-shadow: 0 18px 50px rgba(0, 0, 0, 0.42);
+        }
+
+        body.light .account-menu {
+            background: #fff;
+            border-color: #dde5ef;
+        }
+
+        .account-menu.hidden {
+            display: none;
+        }
+
+        .account-menu-user {
+            display: flex;
+            align-items: center;
+            gap: 9px;
+            padding: 8px;
+            margin-bottom: 5px;
+            border-bottom: 1px solid rgba(148, 163, 184, 0.12);
+        }
+
+        .account-menu-avatar {
+            width: 34px;
+            height: 34px;
+            border: 1px solid rgba(59, 130, 246, 0.3);
+            border-radius: 9px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            background: #1a73e8;
+            color: #fff;
+            font-size: 13px;
+            font-weight: 800;
+        }
+
+        .account-menu-name {
+            min-width: 0;
+        }
+
+        .account-menu-name strong,
+        .account-menu-name span {
+            display: block;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+
+        .account-menu-name strong {
+            font-size: 11px;
+            color: #edf3fa;
+        }
+
+        .account-menu-name span {
+            margin-top: 2px;
+            color: #8794a5;
+            font-size: 9px;
+        }
+
+        body.light .account-menu-name strong {
+            color: #172033;
+        }
+
+        .account-menu-item {
+            width: 100%;
+            min-height: 36px;
+            border: 0;
+            border-radius: 7px;
+            background: transparent;
+            color: #aab5c3;
+            display: flex;
+            align-items: center;
+            gap: 9px;
+            padding: 8px 9px;
+            font-size: 10px;
+            text-decoration: none;
+            cursor: pointer;
+        }
+
+        .account-menu-item i {
+            width: 15px;
+            text-align: center;
+        }
+
+        .account-menu-item:hover {
+            background: #1a2636;
+            color: #fff;
+        }
+
+        body.light .account-menu-item:hover {
+            background: #edf3fa;
+            color: #172033;
+        }
+
+        .account-menu-item.signout {
+            color: #f07878;
+        }
+
+        .workspace-icon-btn {
+            width: 36px;
+            height: 36px;
+            border: 0;
+            border-radius: 8px;
+            background: transparent;
+            color: #8794a5;
+            cursor: pointer;
+            transition: 0.18s ease;
+        }
+
+        .workspace-icon-btn:hover {
+            background: #182233;
+            color: #fff;
+        }
+
+        .account-trigger {
+            width: auto;
+            min-width: 52px;
+            height: 38px;
+            flex: 0 0 auto;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 5px;
+            padding: 3px;
+            color: #9aa8b8;
+        }
+
+        .account-trigger:hover {
+            background: transparent;
+        }
+
+        .account-trigger-avatar {
+            width: 32px;
+            height: 32px;
+            flex: 0 0 32px;
+            aspect-ratio: 1;
+            overflow: hidden;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            border: 1px solid rgba(59, 130, 246, 0.3);
+            border-radius: 9px;
+            background: #182433;
+            color: #fff;
+            font-size: 10px;
+            font-weight: 800;
+        }
+
+        .account-trigger-avatar img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .account-trigger > i {
+            font-size: 9px;
+        }
+
+        body.light .workspace-icon-btn:hover {
+            background: #e2e8f0;
+            color: #172033;
+        }
+
+        .workspace-main {
+            width: 100%;
+            max-width: none;
+            margin: 0;
+        }
+
+        .welcome-row {
+            position: relative;
+            min-height: 194px;
+            display: grid;
+            grid-template-columns: 144px minmax(0, 1fr) auto;
+            align-items: center;
+            gap: 24px;
+            margin-bottom: 24px;
+            padding: 18px 24px;
+            overflow: hidden;
+            border: 1px solid rgba(148, 163, 184, 0.14);
+            background-color: #17191c;
+            background-image:
+                linear-gradient(105deg, rgba(18, 19, 21, 0.48), rgba(7, 9, 12, 0.78)),
+                radial-gradient(ellipse at 18% 24%, rgba(255, 255, 255, 0.12), transparent 34%),
+                radial-gradient(ellipse at 75% 85%, rgba(255, 255, 255, 0.07), transparent 38%),
+                repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.018) 0 1px, transparent 1px 3px),
+                repeating-linear-gradient(90deg, rgba(0, 0, 0, 0.14) 0 1px, transparent 1px 5px);
+        }
+
+        body.light .welcome-row {
+            background-color: #30343a;
+            color: #fff;
+        }
+
+        .welcome-logo-tile {
+            width: 144px;
+            height: 144px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            border-radius: 12px;
+            background: rgba(0, 0, 0, 0.38);
+        }
+
+        .welcome-account-avatar {
+            width: 100%;
+            height: 100%;
+            padding: 12px;
+            object-fit: contain;
+        }
+
+        .welcome-avatar-fallback {
+            color: #fff;
+            font-size: 42px;
+            font-weight: 800;
+            letter-spacing: -0.04em;
+        }
+
+        .welcome-row h2 {
+            margin: 0 0 4px;
+            font-size: 15px;
+            color: #f1f5f9;
+        }
+
+        .welcome-row strong {
+            display: block;
+            font-size: 24px;
+            line-height: 1.15;
+            color: #fff;
+        }
+
+        .workspace-stats {
+            display: flex;
+            align-items: center;
+            gap: 22px;
+            color: #8794a5;
+            font-size: 11px;
+        }
+
+        .workspace-stats strong {
+            display: inline;
+            margin-right: 4px;
+            color: #fff;
+            font-size: 22px;
+        }
+
+        body.light .workspace-stats strong {
+            color: #fff;
+        }
+
+        .profile-edit-btn {
+            width: auto;
+            min-width: 130px;
+            height: 44px;
+            padding: 0 16px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            background: #383a3d;
+            color: #fff;
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        .profile-edit-btn:hover {
+            background: #4a4d51;
+        }
+
+        .lumion-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 12px;
+        }
+
+        .cloud-card {
+            min-height: 148px;
+            border: 1px solid rgba(148, 163, 184, 0.12);
+            border-radius: 0;
+            background: #111923;
+            text-decoration: none;
+            color: inherit;
+            overflow: hidden;
+            transition: 0.2s ease;
+        }
+
+        body.light .cloud-card {
+            background: #fff;
+            border-color: #dbe3ec;
+        }
+
+        .cloud-card:hover {
+            transform: translateY(-2px);
+            border-color: rgba(59, 130, 246, 0.55);
+            box-shadow: 0 12px 32px rgba(0, 0, 0, 0.22);
+        }
+
+        .promo-card {
+            position: relative;
+            display: block;
+            grid-column: 1 / -1;
+            height: clamp(214px, 13vw, 270px);
+            background: #111923;
+        }
+
+        .promo-copy {
+            position: absolute;
+            inset: 0;
+            z-index: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding: 28px 34px;
+            background: #d9a13b;
+            color: #1d1710;
+            clip-path: polygon(0 0, 61% 0, 41% 100%, 0 100%);
+        }
+
+        .promo-copy h2 {
+            margin: 7px 0 8px;
+            font-size: 24px;
+            line-height: 1.05;
+        }
+
+        .promo-headline-word {
+            display: inline-block;
+            transition: opacity 0.42s ease, transform 0.42s cubic-bezier(0.22, 1, 0.36, 1), filter 0.42s ease;
+            will-change: opacity, transform, filter;
+        }
+
+        .promo-headline-word.is-leaving {
+            opacity: 0;
+            transform: translateX(-14px) scale(0.98);
+            filter: blur(2px);
+        }
+
+        .promo-headline-word.is-entering {
+            opacity: 0;
+            transform: translateX(14px) scale(0.98);
+            filter: blur(2px);
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .promo-headline-word { transition: none; }
+        }
+
+        .promo-copy p {
+            max-width: 420px;
+            margin: 0 0 18px;
+            font-size: 11px;
+            line-height: 1.5;
+        }
+
+        .promo-copy a {
+            align-self: flex-start;
+            border-radius: 5px;
+            background: #171d26;
+            color: #fff;
+            padding: 10px 13px;
+            font-size: 10px;
+            font-weight: 800;
+            text-decoration: none;
+        }
+
+        .promo-media {
+            position: absolute;
+            inset: 0;
+            z-index: 0;
+            min-height: 0;
+            overflow: hidden;
+            background:
+                linear-gradient(90deg, rgba(17, 25, 35, 0.12), rgba(17, 25, 35, 0.05)),
+                url('/assets/video/5200649-hd_1920_1080_30fps.mp4') center / cover;
+        }
+
+        .promo-media video {
+            width: 100%;
+            height: 100%;
+            min-height: 0;
+            display: block;
+            object-fit: cover;
+        }
+
+        .promo-media::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(135deg, transparent 40%, rgba(55, 91, 130, 0.35));
+        }
+
+        .feature-card {
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            padding: 22px;
+        }
+
+        .feature-card-header {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+        }
+
+        .feature-card .feature-icon {
+            width: 38px;
+            height: 38px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 8px;
+            background: #17263a;
+            color: #61a5f7;
+            font-size: 15px;
+        }
+
+        .feature-card h3 {
+            margin: 14px 0 5px;
+            font-size: 14px;
+        }
+
+        .feature-card p {
+            margin: 0;
+            color: #8491a2;
+            font-size: 10px;
+            line-height: 1.5;
+        }
+
+        .feature-status {
+            margin-top: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            color: #69a6ef;
+            font-size: 10px;
+            font-weight: 700;
+        }
+
+        @media (max-width: 1024px) {
+            .workspace-shell { padding: 78px 18px 18px 82px; }
+            .cloud-sidebar { top: 60px; width: 64px; align-items: center; padding: 17px 8px 14px; }
+            .cloud-sidebar.collapsed { width: 64px; }
+            .topbar-brand {
+                left: 12px;
+                width: 48px;
+            }
+            .workspace-title { left: 76px; }
+            .cloud-brand { padding: 0 0 13px; }
+            .cloud-brand > span:last-child,
+            .sidebar-label,
+            .sidebar-link span { display: none; }
+            .sidebar-menu { width: 100%; align-items: center; }
+            .sidebar-link { width: 40px; margin-left: 0; justify-content: center; padding: 8px; }
+            .cloud-sidebar .sidebar-link { width: calc(100% + 16px); margin-left: 0; }
+            .lumion-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+            .promo-card { grid-column: 1 / -1; }
+            .welcome-row {
+                min-height: 160px;
+                grid-template-columns: 112px minmax(0, 1fr) auto;
+                gap: 16px;
+                padding: 16px;
+            }
+            .welcome-logo-tile { width: 112px; height: 112px; }
+            .welcome-avatar-fallback { font-size: 34px; }
+            .workspace-stats { gap: 12px; }
+        }
+
+        @media (max-width: 768px) {
+            .workspace-shell { padding: 66px 10px 72px; }
+            .cloud-sidebar { display: none; }
+            .workspace-topbar { height: 52px; padding: 0 10px; }
+            .topbar-brand { height: 52px; width: 40px; }
+            .topbar-brand .cloud-brand-mark { width: 26px; height: 26px; }
+            .workspace-title { left: 58px; height: 52px; }
+            .workspace-actions > .workspace-icon-btn:first-child { display: none; }
+            .welcome-row {
+                grid-template-columns: 58px minmax(0, 1fr);
+                min-height: 82px;
+                gap: 12px;
+                margin-bottom: 12px;
+                padding: 12px;
+            }
+            .welcome-logo-tile { width: 58px; height: 58px; }
+            .welcome-account-avatar { padding: 5px; }
+            .welcome-avatar-fallback { font-size: 18px; }
+            .workspace-stats { grid-column: 1 / -1; display: none; }
+            .welcome-row h2 { font-size: 11px; }
+            .welcome-row strong { font-size: 16px; }
+            .lumion-grid { grid-template-columns: 1fr; }
+            .promo-card { display: block; }
+            .promo-card { height: auto; }
+            .promo-copy {
+                position: relative;
+                inset: auto;
+                min-height: 170px;
+                padding: 24px;
+                clip-path: none;
+            }
+            .promo-media { display: none; }
+            .cloud-card { min-height: 132px; }
+        }
     </style>
 </head>
 
-<body class="dark min-h-screen flex flex-col justify-between p-4 sm:p-6 md:p-8 transition-colors duration-300">
+<body class="dark min-h-screen transition-colors duration-300">
+    <aside class="cloud-sidebar">
+        <button class="sidebar-collapse-btn" id="sidebarCollapseBtn" type="button"
+            onclick="toggleSidebarCollapse()" title="Thu nhỏ panel bên trái" aria-label="Thu nhỏ panel bên trái">
+            <i id="sidebarCollapseIcon" class="fa-solid fa-chevron-left"></i>
+        </button>
+        <nav class="sidebar-menu">
+            <div class="sidebar-label">My Workspace</div>
+            <a class="sidebar-link active" href="#"><i class="fa-solid fa-house"></i><span>Trang chủ</span></a>
+            <a class="sidebar-link" href="data.html"><i class="fa-solid fa-layer-group"></i><span>Dự án</span></a>
+            <a class="sidebar-link" href="mir.html"><i class="fa-solid fa-file-lines"></i><span>Bản vẽ</span></a>
+            <a class="sidebar-link" href="wait.html"><i class="fa-solid fa-users"></i><span>Chia sẻ với tôi</span></a>
+        </nav>
+        <div class="sidebar-label">Workspace</div>
+        <nav class="sidebar-menu">
+            <a class="sidebar-link" href="data.html"><i class="fa-solid fa-clock-rotate-left"></i><span>Gần đây</span></a>
+            <a class="sidebar-link" href="wait.html"><i class="fa-solid fa-wand-magic-sparkles"></i><span>AI Material</span></a>
+            <a class="sidebar-link" href="wait.html"><i class="fa-solid fa-cloud-arrow-up"></i><span>AI Upscaler</span></a>
+            <a class="sidebar-link" href="wait.html"><i class="fa-solid fa-bolt"></i><span>AI Enhancer</span></a>
+            <a class="sidebar-link" href="wait.html"><i class="fa-solid fa-object-group"></i><span>Clash Detection</span></a>
+        </nav>
+        <div class="sidebar-label">Quản lý</div>
+        <nav class="sidebar-menu">
+            <a class="sidebar-link" href="wait.html"><i class="fa-solid fa-box-open"></i><span>Content Packs</span></a>
+            <a class="sidebar-link" href="http://revit.pvincons.com/RevitServerAdmin2027" target="_blank"><i class="fa-solid fa-download"></i><span>Revit Server</span></a>
+        </nav>
+    </aside>
 
-    <!-- HEADER -->
-    <header
-        class="w-full max-w-6xl mx-auto flex items-center justify-between pb-5 border-b border-slate-200/80 dark:border-slate-800/80">
-        <div class="flex items-center gap-3">
-            <div
-                class="w-10 h-10 sm:w-11 sm:h-11 rounded-2xl bg-gradient-to-tr from-blue-600 to-cyan-500 text-white flex items-center justify-center text-xl shadow-lg shadow-blue-500/25 shrink-0">
-                <i class="fa-solid fa-cubes"></i>
-            </div>
-            <div>
-                <div class="flex items-center gap-2">
-                    <h1
-                        class="font-extrabold text-slate-900 dark:text-white text-base sm:text-lg tracking-wider leading-tight">
-                        VDC WORKSPACE</h1>
-                    <span
-                        class="text-[9px] font-bold px-1.5 py-0.5 rounded bg-blue-500/10 text-blue-500 border border-blue-500/20 uppercase tracking-widest">Enterprise</span>
-                </div>
-                <p class="text-[11px] sm:text-xs text-blue-600 dark:text-blue-400 font-medium tracking-wide">PV INCONS • Cơ sở dữ
-                    liệu kỹ thuật dự án.</p>
-            </div>
+    <header class="workspace-topbar">
+        <div class="topbar-brand" aria-label="PV Incons Cloud">
+            <div class="cloud-brand-mark"></div>
         </div>
-
-        <div class="hidden md:flex items-center gap-2">
-            <!-- NÚT TÀI KHOẢN TRÊN HEADER (CÓ AVATAR) -->
-            <button onclick="closeAllModals(); toggleAccountModal(true);"
-                class="p-2 px-3 py-2 bg-slate-200/80 dark:bg-slate-800/80 hover:bg-blue-600 hover:text-white dark:hover:bg-blue-600/90 text-slate-800 dark:text-slate-200 rounded-xl text-xs font-semibold border border-slate-300/60 dark:border-slate-700/60 backdrop-blur-md transition-all flex items-center gap-2 shadow-sm"
-                title="Quản lý tài khoản">
-                <div
-                    class="w-6 h-6 rounded-full bg-gradient-to-tr from-blue-500 to-cyan-400 flex items-center justify-center text-white text-[10px] font-bold shadow-sm shrink-0">
-                    <i class="fa-solid fa-user"></i>
+        <div class="workspace-actions">
+            <button class="workspace-icon-btn" onclick="closeAllModals(); toggleNotificationModal(true);" title="Thông báo">
+                <i class="fa-solid fa-bell"></i>
+            </button>
+            <div class="account-menu-wrap">
+                <button id="accountMenuButton" class="workspace-icon-btn account-trigger" type="button"
+                    onclick="toggleAccountMenu()" title="Tài khoản">
+                    <span id="accountMenuButtonAvatar" class="account-trigger-avatar">PV</span>
+                    <i class="fa-solid fa-chevron-down"></i>
+                </button>
+                <div id="accountMenu" class="account-menu hidden">
+                    <div class="account-menu-user">
+                        <div id="accountMenuAvatar" class="account-menu-avatar">PV</div>
+                        <div class="account-menu-name">
+                            <strong id="accountMenuName">PV INCONS</strong>
+                            <span id="accountMenuEmail">pvincons.com</span>
+                        </div>
+                    </div>
+                    <button class="account-menu-item" type="button"
+                        onclick="toggleAccountMenu(false); closeAllModals(); toggleAccountModal(true);">
+                        <i class="fa-solid fa-user-gear"></i><span>Quản lý tài khoản</span>
+                    </button>
+                    <button class="account-menu-item" type="button"
+                        onclick="toggleAccountMenu(false); closeAllModals(); togglePasswordModal(true);">
+                        <i class="fa-solid fa-key"></i><span>Đổi mật khẩu</span>
+                    </button>
+                    <button class="account-menu-item" type="button" onclick="toggleTheme()">
+                        <i class="fa-solid fa-circle-half-stroke"></i><span>Chuyển giao diện</span>
+                    </button>
+                    <button class="account-menu-item signout" type="button" onclick="logout()">
+                        <i class="fa-solid fa-right-from-bracket"></i><span>Đăng xuất</span>
+                    </button>
                 </div>
-                <span class="hidden lg:inline">Tài khoản</span>
-            </button>
-
-            <!-- NÚT THÔNG BÁO TRÊN HEADER -->
-            <button id="notificationButton" onclick="closeAllModals(); toggleNotificationModal(true);"
-                class="p-2 px-3 py-2 bg-slate-200/80 dark:bg-slate-800/80 hover:bg-amber-500 hover:text-white dark:hover:bg-amber-500 text-slate-800 dark:text-slate-200 rounded-xl text-xs font-semibold border border-slate-300/60 dark:border-slate-700/60 backdrop-blur-md transition-all flex items-center gap-2 shadow-sm relative"
-                title="Xem thông báo">
-                <i class="fa-solid fa-bell text-amber-500 dark:text-amber-400"></i>
-                <span class="hidden lg:inline">Thông báo</span>
-                <span id="notificationIndicator" class="absolute -top-2 -right-2 hidden">
-                    <span class="absolute -top-0.5 -right-0.5 w-2 h-2 bg-rose-500 rounded-full animate-ping"></span>
-                    <span id="notificationCount" class="relative min-w-5 h-5 px-1 bg-rose-500 text-white rounded-full flex items-center justify-center text-[10px] font-bold leading-none shadow">0</span>
-                </span>
-            </button>
-
-            <!-- NÚT CHUYỂN ĐỔI DARK / LIGHT MODE -->
-            <button onclick="toggleTheme()"
-                class="p-2 sm:px-3.5 sm:py-2 bg-slate-200/80 dark:bg-slate-800/80 hover:bg-slate-300 dark:hover:bg-slate-700/80 text-slate-800 dark:text-amber-400 rounded-xl text-xs font-semibold border border-slate-300/60 dark:border-slate-700/60 backdrop-blur-md transition-all flex items-center gap-2 shadow-sm"
-                title="Chuyển chế độ Sáng/Tối">
-                <i id="themeIcon" class="fa-solid fa-moon text-sm"></i>
-                <span class="hidden sm:inline" id="themeText">Giao diện</span>
-            </button>
-
-            <!-- NÚT ĐỔI MẬT KHẨU -->
-            <button onclick="closeAllModals(); togglePasswordModal(true);"
-                class="p-2 sm:px-3.5 sm:py-2 bg-slate-200/80 dark:bg-slate-800/80 hover:bg-blue-600 hover:text-white dark:hover:bg-blue-600/90 text-slate-800 dark:text-slate-200 rounded-xl text-xs font-semibold border border-slate-300/60 dark:border-slate-700/60 backdrop-blur-md transition-all flex items-center gap-2 shadow-sm">
-                <i class="fa-solid fa-key text-blue-500 dark:text-blue-400"></i>
-                <span class="hidden sm:inline">Đổi mật khẩu</span>
-            </button>
-
-            <!-- NÚT THOÁT -->
-            <button onclick="logout()"
-                class="p-2 sm:px-3.5 sm:py-2 bg-slate-200/80 dark:bg-slate-800/80 hover:bg-rose-600 hover:text-white dark:hover:bg-rose-600/90 text-slate-800 dark:text-slate-200 rounded-xl text-xs font-semibold border border-slate-300/60 dark:border-slate-700/60 backdrop-blur-md transition-all flex items-center gap-2 shadow-sm">
-                <i class="fa-solid fa-right-from-bracket text-rose-500"></i>
-                <span class="hidden sm:inline">Đăng xuất</span>
-            </button>
+            </div>
         </div>
     </header>
 
-    <!-- MAIN CONTENT -->
-    <main class="w-full max-w-6xl mx-auto my-6 sm:my-8 grow flex items-stretch">
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-6 w-full items-stretch">
-
-            <!-- CỘT BÊN PHẢI: TAB REVIT SERVER ADMINISTRATOR -->
-            <div class="lg:col-span-7 flex flex-col order-1 lg:order-2">
-                <div
-                    class="hero-server-card p-6 sm:p-8 rounded-3xl flex flex-col justify-between h-full relative overflow-hidden">
-
-                    <div
-                        class="absolute -right-20 -top-20 w-72 h-72 bg-blue-500/15 rounded-full blur-3xl pointer-events-none glow-effect">
-                    </div>
-                    <div
-                        class="absolute -left-20 -bottom-20 w-72 h-72 bg-cyan-500/15 rounded-full blur-3xl pointer-events-none glow-effect">
-                    </div>
-
-                    <div>
-                        <!-- HEADER THẺ DỮ LIỆU HỆ THỐNG: CÂN CHỈNH RESPONSIVE CHO DI ĐỘNG & MÁY TÍNH -->
-                        <div
-                            class="pb-4 border-b border-slate-200/60 dark:border-slate-800/80 mb-5 relative z-10 space-y-3 sm:space-y-0 sm:flex sm:items-center sm:justify-between">
-                            <div class="flex items-center gap-3">
-                                <div
-                                    class="w-11 h-11 sm:w-12 sm:h-12 rounded-2xl bg-gradient-to-tr from-blue-600 to-indigo-600 text-white flex items-center justify-center text-xl sm:text-2xl shadow-lg shadow-blue-500/30 shrink-0">
-                                    <i class="fa-solid fa-server"></i>
-                                </div>
-                                <div>
-                                    <h2
-                                        class="font-extrabold text-sm sm:text-lg text-slate-900 dark:text-white tracking-wide">
-                                        DỮ LIỆU HỆ THỐNG</h2>
-                                    <p class="text-[11px] sm:text-xs text-blue-600 dark:text-blue-400 font-medium">Trung
-                                        tâm quản lý mô hình Central Model</p>
-                                </div>
-                            </div>
-                            <!-- THỜI GIAN & NGÀY HIỆN TẠI (TỰ ĐỘNG XUỐNG DƯỚI TRÊN MOBILE) -->
-                            <div class="flex justify-start sm:justify-end">
-                                <span id="currentTimeBadge"
-                                    class="text-[10px] sm:text-[11px] px-3 py-1 rounded-full bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/30 inline-flex items-center gap-2 font-mono font-semibold backdrop-blur-md">
-                                    <span class="w-2 h-2 rounded-full bg-emerald-500 animate-ping"></span>
-                                    <span id="clockText">--:--:-- - --/--/----</span>
-                                </span>
-                            </div>
-                        </div>
-
-                        <div class="grid grid-cols-3 gap-3 mb-5 relative z-10">
-                            <div
-                                class="p-3 rounded-2xl bg-slate-100/80 dark:bg-slate-900/60 border border-slate-200/80 dark:border-slate-800/80 text-center backdrop-blur-md">
-                                <span
-                                    class="block text-[9px] sm:text-[10px] text-slate-500 dark:text-slate-400 uppercase font-bold tracking-wider mb-0.5">Host
-                                    Domain</span>
-                                <span
-                                    class="text-[10px] sm:text-xs font-mono font-bold text-blue-600 dark:text-blue-400 truncate block">revit.pvincons.com</span>
-                            </div>
-                            <div
-                                class="p-3 rounded-2xl bg-slate-100/80 dark:bg-slate-900/60 border border-slate-200/80 dark:border-slate-800/80 text-center backdrop-blur-md">
-                                <span
-                                    class="block text-[9px] sm:text-[10px] text-slate-500 dark:text-slate-400 uppercase font-bold tracking-wider mb-0.5">Version</span>
-                                <span class="text-xs sm:text-sm font-bold text-emerald-600 dark:text-emerald-400">Revit
-                                    2027</span>
-                            </div>
-                            <div
-                                class="p-3 rounded-2xl bg-slate-100/80 dark:bg-slate-900/60 border border-slate-200/80 dark:border-slate-800/80 text-center backdrop-blur-md">
-                                <span
-                                    class="block text-[9px] sm:text-[10px] text-slate-500 dark:text-slate-400 uppercase font-bold tracking-wider mb-0.5">Worksharing</span>
-                                <span
-                                    class="text-xs sm:text-sm font-bold text-purple-600 dark:text-purple-400">Synchronize</span>
-                            </div>
-                        </div>
-
-                        <div class="space-y-3.5 text-xs relative z-10">
-                            <div
-                                class="bg-slate-100/80 dark:bg-slate-900/50 p-4 rounded-2xl border border-slate-200/80 dark:border-slate-800/80 space-y-2 backdrop-blur-md">
-                                <h3
-                                    class="font-bold text-blue-600 dark:text-blue-400 text-xs flex items-center gap-2 uppercase tracking-wider">
-                                    <i class="fa-solid fa-list-check"></i> Chức năng & Chỉ dẫn quản trị
-                                </h3>
-                                <p
-                                    class="flex items-start gap-2 text-slate-700 dark:text-slate-300 leading-relaxed text-[11px] sm:text-xs">
-                                    <i class="fa-solid fa-circle-check text-blue-500 mt-0.5 shrink-0"></i>
-                                    <span><strong>Quản lý Cây thư mục Central:</strong> Kiểm tra thư mục dự án, dung
-                                        lượng file Central và lịch sử đồng bộ (Synchronize history) các bộ môn Kiến
-                                        trúc, Kết cấu, MEP.</span>
-                                </p>
-                                <p
-                                    class="flex items-start gap-2 text-slate-700 dark:text-slate-300 leading-relaxed text-[11px] sm:text-xs">
-                                    <i class="fa-solid fa-circle-check text-blue-500 mt-0.5 shrink-0"></i>
-                                    <span><strong>Xử lý Lock/Unlock:</strong> Hỗ trợ Admin mở khóa hoặc đóng băng file
-                                        Central khi phát sinh xung đột đồng bộ giữa nhiều kỹ sư làm việc từ xa.</span>
-                                </p>
-                            </div>
-
-                            <div
-                                class="bg-slate-100/60 dark:bg-slate-900/30 p-3.5 rounded-2xl border border-slate-200/80 dark:border-slate-800/80 space-y-1.5 backdrop-blur-md">
-                                <h3
-                                    class="font-bold text-amber-600 dark:text-amber-400 text-[11px] flex items-center gap-2 uppercase tracking-wider">
-                                    <i class="fa-solid fa-triangle-exclamation"></i> Quy trình kết nối cho Kỹ sư
-                                </h3>
-                                <ol
-                                    class="list-decimal list-inside text-slate-600 dark:text-slate-400 space-y-1 pl-1 leading-relaxed text-[10px] sm:text-[11px]">
-                                    <li>Khởi chạy VPN Tailscale hoặc kết nối mạng nội bộ công ty.</li>
-                                    <li>Mở <strong>Autodesk Revit 2027</strong> &gt; Chọn <strong>Open Project</strong>
-                                        &gt; Chọn tab <strong>Revit Server</strong>.</li>
-                                    <li>Nhập Accelerator / Server <code
-                                            class="text-blue-600 dark:text-blue-300 bg-slate-200/80 dark:bg-slate-800 px-1.5 py-0.5 rounded font-mono">revit.pvincons.com</code>
-                                        để tạo file Local.</li>
-                                </ol>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="pt-5 relative z-10">
-                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                            <a href="http://revit.pvincons.com/RevitServerAdmin2027" target="_blank"
-                                id="btnRevitServer"
-                                class="btn-glow py-3.5 px-4 rounded-2xl text-white font-bold text-xs tracking-wider flex items-center justify-center gap-2 text-center group">
-                                <i class="fa-solid fa-server text-sm group-hover:scale-110 transition-transform"></i>
-                                <span>REVIT SERVER ADMIN</span>
-                                <i class="fa-solid fa-arrow-up-right-from-square text-[10px] opacity-70 group-hover:opacity-100 transition-all"
-                                    id="iconRevitServer"></i>
-                            </a>
-
-                            <a href="wait.html" id="btnClashDetection"
-                                class="btn-glow py-3.5 px-4 rounded-2xl text-white font-bold text-xs tracking-wider flex items-center justify-center gap-2 text-center group">
-                                <i
-                                    class="fa-solid fa-object-group text-sm group-hover:scale-110 transition-transform"></i>
-                                <span>CLASH DETECTION</span>
-                                <i class="fa-solid fa-arrow-up-right-from-square text-[10px] opacity-70 group-hover:opacity-100 transition-all"
-                                    id="iconClashDetection"></i>
-                            </a>
-                        </div>
-                        <p class="text-[10px] sm:text-[11px] text-slate-500 dark:text-slate-400 text-center mt-2.5">
-                            <i class="fa-solid fa-shield-halved text-slate-400 dark:text-slate-500 mr-1"></i> Kết nối an
-                            toàn qua mạng nội bộ hoặc SSL Tailscale Cloud VPN
-                        </p>
-                    </div>
-
+    <div class="workspace-shell">
+        <main class="workspace-main">
+            <section class="welcome-row">
+                <div class="welcome-logo-tile">
+                    <img id="welcomeAccountAvatar" class="welcome-account-avatar hidden" alt="Logo tài khoản">
+                    <span id="welcomeAvatarFallback" class="welcome-avatar-fallback">PV</span>
                 </div>
-            </div>
+                <div>
+                    <h2>Welcome</h2>
+                    <strong id="welcomeName">PV INCONS</strong>
+                </div>
+                <div class="workspace-stats">
+                    <span><strong>1</strong> Projects</span>
+                    <span><strong>0</strong> Renders</span>
+                    <button class="workspace-icon-btn profile-edit-btn" onclick="closeAllModals(); toggleAccountModal(true);" title="Chỉnh sửa hồ sơ">
+                        <i class="fa-solid fa-pen"></i> Edit profile
+                    </button>
+                </div>
+            </section>
 
-            <!-- CỘT BÊN TRÁI: CÁC TAB CHỨC NĂNG CƠ BẢN -->
-            <div class="lg:col-span-5 flex flex-col justify-between gap-4 order-2 lg:order-1">
-
-                <a href="data.html" id="cardDataDoc"
-                    class="card-item p-5 rounded-3xl flex-1 flex flex-col justify-between cursor-pointer group">
-                    <div>
-                        <div class="flex items-center justify-between mb-3">
-                            <div
-                                class="w-10 h-10 rounded-2xl bg-blue-500/10 text-blue-500 dark:text-blue-400 flex items-center justify-center text-xl group-hover:scale-110 group-hover:bg-blue-600 group-hover:text-white transition-all">
-                                <i class="fa-solid fa-database"></i>
-                            </div>
-                            <span id="cdeServerBadge"
-                                class="text-[10px] px-2.5 py-1 rounded-full bg-slate-200/80 dark:bg-slate-800/80 text-slate-700 dark:text-slate-300 border border-slate-300/80 dark:border-slate-700/80 flex items-center gap-1.5 font-medium">
-                                <span class="status-dot status-unknown"></span> database/bim-vdc
-                            </span>
-                        </div>
-                        <h2 id="titleDataDoc"
-                            class="font-bold text-sm sm:text-base uppercase text-slate-900 dark:text-white mb-1.5 group-hover:text-blue-500 dark:group-hover:text-blue-400 transition-colors">
-                            Kho lưu trữ dữ liệu CDE
+            <section class="lumion-grid">
+                <article class="cloud-card promo-card">
+                    <div class="promo-copy">
+                        <small style="font-weight:800;">PV INCONS CLOUD</small>
+                        <h2 class="promo-headline" aria-label="Design. Coordinate. Collaborate.">
+                            <span class="promo-headline-word" aria-hidden="true">Design.</span>
                         </h2>
-                        <p class="text-[11px] sm:text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
-                            Kho tài liệu lưu trữ mô hình và quản lý bản vẽ.
-                        </p>
+                        <p>Kết nối dữ liệu chung và quy trình phối hợp trong một workspace thống nhất.</p>
+                        <a href="wait.html">Mở không gian dữ liệu</a>
                     </div>
-                    <div id="footerDataDoc"
-                        class="mt-4 pt-3 border-t border-slate-200/60 dark:border-slate-800/80 flex justify-between items-center text-xs text-blue-600 dark:text-blue-400 font-semibold">
-                        <span>Mở kho dữ liệu Database</span>
-                        <i id="iconDataDoc"
-                            class="fa-solid fa-arrow-right group-hover:translate-x-1.5 transition-transform"></i>
+                    <div class="promo-media" aria-label="Mô hình kiến trúc dự án">
+                        <video autoplay muted loop playsinline>
+                            <source src="/assets/video/5200649-hd_1920_1080_30fps.mp4" type="video/mp4">
+                        </video>
+                        <button class="workspace-icon-btn" style="position:absolute;z-index:2;right:14px;top:14px;">
+                            <i class="fa-solid fa-expand"></i>
+                        </button>
                     </div>
-                </a>
+                </article>
 
-                <a href="mir.html" id="cardWorkflow"
-                    class="card-item p-5 rounded-3xl flex-1 flex flex-col justify-between cursor-pointer group">
+                <a id="cardDataDoc" href="data.html" class="cloud-card feature-card">
+                    <div class="feature-card-header">
+                        <span class="feature-icon"><i class="fa-solid fa-database"></i></span>
+                        <span id="cdeServerBadge"><span class="status-dot status-unknown"></span></span>
+                    </div>
                     <div>
-                        <div class="flex items-center justify-between mb-3">
-                            <div
-                                class="w-10 h-10 rounded-2xl bg-blue-500/10 text-blue-500 dark:text-blue-400 flex items-center justify-center text-xl group-hover:scale-110 group-hover:bg-blue-600 group-hover:text-white transition-all">
-                                <i class="fa-solid fa-diagram-project"></i>
-                            </div>
-                            <span
-                                class="text-[10px] px-2.5 py-0.5 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 font-mono border border-slate-200 dark:border-slate-700">ISO
-                                19650</span>
-                        </div>
-                        <h2 id="titleWorkflow"
-                            class="font-bold text-sm sm:text-base uppercase text-slate-900 dark:text-white mb-1.5 group-hover:text-blue-500 dark:group-hover:text-blue-400 transition-colors">
-                            Quy Trình Phối Hợp CDE</h2>
-                        <p class="text-[11px] sm:text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
-                            Số hóa quy trình luân chuyển, kiểm duyệt giữa các bên.
-                        </p>
-                    </div>
-                    <div id="footerWorkflow"
-                        class="mt-4 pt-3 border-t border-slate-200/60 dark:border-slate-800/80 flex justify-between items-center text-xs text-blue-600 dark:text-blue-400 font-semibold">
-                        <span>Mở bảng danh mục ISO 19650</span>
-                        <i id="iconWorkflow"
-                            class="fa-solid fa-arrow-right group-hover:translate-x-1.5 transition-transform"></i>
+                        <h3 id="titleDataDoc">Kho lưu trữ dữ liệu CDE</h3>
+                        <p>Quản lý mô hình, tài liệu và phiên bản bản vẽ.</p>
+                        <div class="feature-status"><span>database/bim-vdc</span><i class="fa-solid fa-arrow-right"></i></div>
                     </div>
                 </a>
 
-                <a href="wait.html" id="cardManagement"
-                    class="card-item p-5 rounded-3xl flex-1 flex flex-col justify-between cursor-pointer group">
+                <a id="cardWorkflow" href="mir.html" class="cloud-card feature-card">
+                    <div class="feature-card-header">
+                        <span class="feature-icon"><i class="fa-solid fa-diagram-project"></i></span>
+                        <span style="color:#8491a2;font-size:9px;">ISO 19650</span>
+                    </div>
                     <div>
-                        <div class="flex items-center justify-between mb-3">
-                            <div
-                                class="w-10 h-10 rounded-2xl bg-blue-500/10 text-blue-500 dark:text-blue-400 flex items-center justify-center text-xl group-hover:scale-110 group-hover:bg-blue-600 group-hover:text-white transition-all">
-                                <i class="fa-solid fa-hard-hat"></i>
-                            </div>
-                            <span
-                                class="text-[10px] px-2.5 py-0.5 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 font-mono border border-slate-200 dark:border-slate-700">
-                                CONSTRUCTION</span>
-                        </div>
-                        <h2 id="titleManagement"
-                            class="font-bold text-sm sm:text-base uppercase text-slate-900 dark:text-white mb-1.5 group-hover:text-blue-500 dark:group-hover:text-blue-400 transition-colors">
-                            Dữ Liệu Giai Đoạn Thi Công
-                        </h2>
-                        <p class="text-[11px] sm:text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
-                            Hình ảnh, video tại công trình theo tiến độ thực tế.
-                        </p>
-                    </div>
-                    <div id="footerManagement"
-                        class="mt-4 pt-3 border-t border-slate-200/60 dark:border-slate-800/80 flex justify-between items-center text-xs text-blue-600 dark:text-blue-400 font-semibold">
-                        <span>Xem dữ liệu thực tế thi công</span>
-                        <i id="iconManagement"
-                            class="fa-solid fa-arrow-right group-hover:translate-x-1.5 transition-transform"></i>
+                        <h3 id="titleWorkflow">Quy trình phối hợp CDE</h3>
+                        <p>Số hóa luân chuyển, kiểm duyệt và trạng thái tài liệu.</p>
+                        <div class="feature-status"><span>Mở bảng danh mục ISO 19650</span><i class="fa-solid fa-arrow-right"></i></div>
                     </div>
                 </a>
 
-            </div>
+                <a id="cardManagement" href="wait.html" class="cloud-card feature-card">
+                    <div class="feature-card-header">
+                        <span class="feature-icon"><i class="fa-solid fa-hard-hat"></i></span>
+                        <span style="color:#8491a2;font-size:9px;">CONSTRUCTION</span>
+                    </div>
+                    <div>
+                        <h3 id="titleManagement">Dữ liệu giai đoạn thi công</h3>
+                        <p>Hình ảnh, video và dữ liệu thực tế theo tiến độ.</p>
+                        <div class="feature-status"><span>Xem dữ liệu thi công</span><i class="fa-solid fa-arrow-right"></i></div>
+                    </div>
+                </a>
 
-        </div>
-    </main>
+                <a id="btnClashDetection" href="wait.html" class="cloud-card feature-card">
+                    <div class="feature-card-header">
+                        <span class="feature-icon"><i class="fa-solid fa-object-group"></i></span>
+                        <span style="color:#8491a2;font-size:9px;">BIM QA/QC</span>
+                    </div>
+                    <div>
+                        <h3>Clash Detection</h3>
+                        <p>Kiểm tra va chạm mô hình và quản lý kết quả phối hợp.</p>
+                        <div class="feature-status"><span>Mở Clash Detection</span><i class="fa-solid fa-arrow-right"></i></div>
+                    </div>
+                </a>
+
+                <a id="btnRevitServer" href="http://revit.pvincons.com/RevitServerAdmin2027" target="_blank" class="cloud-card feature-card">
+                    <div class="feature-card-header">
+                        <span class="feature-icon"><i class="fa-solid fa-server"></i></span>
+                        <span id="currentTimeBadge" style="color:#8491a2;font-size:9px;"><span id="clockText">--:--:--</span></span>
+                    </div>
+                    <div>
+                        <h3>Revit Server Administrator</h3>
+                        <p>Trung tâm quản lý mô hình Central và lịch sử synchronize.</p>
+                        <div class="feature-status"><span>revit.pvincons.com</span><i id="iconRevitServer" class="fa-solid fa-arrow-up-right-from-square"></i></div>
+                    </div>
+                </a>
+
+                <a href="viewer-ifc.html" class="cloud-card feature-card">
+                    <div class="feature-card-header">
+                        <span class="feature-icon"><i class="fa-solid fa-cubes"></i></span>
+                        <span style="color:#8491a2;font-size:9px;">IFC / 3D</span>
+                    </div>
+                    <div>
+                        <h3>Trình xem mô hình BIM</h3>
+                        <p>Xem và kiểm tra mô hình IFC trực tiếp trong workspace.</p>
+                        <div class="feature-status"><span>Mở trình xem mô hình</span><i class="fa-solid fa-arrow-right"></i></div>
+                    </div>
+                </a>
+            </section>
+        </main>
+    </div>
 
     <!-- MOBILE BOTTOM NAVIGATION BAR - LUÔN NẰM TRÊN CÙNG (z-[110]) -->
     <nav class="bottom-nav">
@@ -704,13 +1463,6 @@
         </div>
     </div>
 
-    <!-- FOOTER -->
-    <footer
-        class="w-full max-w-6xl mx-auto pt-6 border-t border-slate-200/80 dark:border-slate-800/80 flex flex-col sm:flex-row justify-between items-center text-[11px] sm:text-xs text-slate-500 dark:text-slate-400 gap-2">
-        <div>&copy; 2026 Bản quyền thuộc về: Công ty PV INCONS</div>
-        <div class="font-mono">CDE Engine v1.0.0</div>
-    </footer>
-
     <script>
         const isLocalHost = window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1';
         const DATA_SERVER_API = isLocalHost
@@ -722,6 +1474,9 @@
             setTheme(savedTheme);
 
             const userSession = JSON.parse(localStorage.getItem('currentUser') || '{}');
+            updateAccountHeader(userSession);
+            loadAccountHeaderProfile(userSession);
+            applySavedSidebarState();
 
             // Đồng hồ thời gian thực
             updateLiveClock();
@@ -732,6 +1487,77 @@
 
             checkCDEServerStatus();
         });
+
+        function updateAccountHeader(userData) {
+            const displayName = userData.fullName || userData.name || userData.username || 'PV INCONS';
+            const initials = displayName.trim().slice(0, 2).toUpperCase();
+            const welcomeName = document.getElementById('welcomeName');
+            const accountName = document.getElementById('accountMenuName');
+            const accountEmail = document.getElementById('accountMenuEmail');
+            const accountAvatar = document.getElementById('accountMenuAvatar');
+            const triggerAvatar = document.getElementById('accountMenuButtonAvatar');
+            const welcomeAvatar = document.getElementById('welcomeAccountAvatar');
+            const welcomeAvatarFallback = document.getElementById('welcomeAvatarFallback');
+
+            if (welcomeName) welcomeName.textContent = displayName;
+            if (accountName) accountName.textContent = displayName;
+            if (accountEmail) accountEmail.textContent = userData.email || userData.company || 'pvincons.com';
+
+            const avatarPath = String(userData.avatarLink || '').trim();
+            const avatarUrl = !avatarPath
+                ? ''
+                : /^(https?:|data:)/i.test(avatarPath)
+                    ? avatarPath
+                    : `${CONFIG.CDE_API}/${avatarPath.replace(/^\/+/, '').replace(/^assets\/data\/avatar\//, 'avatar/')}`;
+
+            [accountAvatar, triggerAvatar].forEach((avatar) => {
+                if (!avatar) return;
+                avatar.textContent = initials;
+                if (!avatarUrl) return;
+
+                const avatarImage = document.createElement('img');
+                avatarImage.src = avatarUrl;
+                avatarImage.alt = '';
+                avatarImage.onerror = function () {
+                    avatar.textContent = initials;
+                };
+                avatar.replaceChildren(avatarImage);
+            });
+
+            if (welcomeAvatarFallback) welcomeAvatarFallback.textContent = initials;
+            if (welcomeAvatar) {
+                if (avatarUrl) {
+                    welcomeAvatar.src = avatarUrl;
+                    welcomeAvatar.classList.remove('hidden');
+                    if (welcomeAvatarFallback) welcomeAvatarFallback.classList.add('hidden');
+                    welcomeAvatar.onerror = function () {
+                        welcomeAvatar.classList.add('hidden');
+                        if (welcomeAvatarFallback) welcomeAvatarFallback.classList.remove('hidden');
+                    };
+                } else {
+                    welcomeAvatar.removeAttribute('src');
+                    welcomeAvatar.classList.add('hidden');
+                    if (welcomeAvatarFallback) welcomeAvatarFallback.classList.remove('hidden');
+                }
+            }
+        }
+
+        async function loadAccountHeaderProfile(userSession) {
+            if (!userSession.username || !localStorage.getItem('access_token')) return;
+
+            try {
+                const response = await fetch(`${CONFIG.CDE_API}/auth/me`, {
+                    headers: { Authorization: `Bearer ${localStorage.getItem('access_token')}` }
+                });
+                if (!response.ok) throw new Error(`Lỗi tải hồ sơ (${response.status})`);
+                const result = await response.json();
+                if (result.user && result.user.username === userSession.username) {
+                    updateAccountHeader({ ...userSession, ...result.user });
+                }
+            } catch (error) {
+                console.warn('Không thể tải ảnh đại diện tài khoản từ backend.', error);
+            }
+        }
 
         // Hàm cập nhật Giờ và Ngày hiện tại
         function updateLiveClock() {
@@ -808,6 +1634,52 @@
             setTheme(newTheme);
         }
 
+        function toggleSidebarCollapse(forceCollapsed) {
+            const sidebar = document.querySelector('.cloud-sidebar');
+            const workspace = document.querySelector('.workspace-shell');
+            const icon = document.getElementById('sidebarCollapseIcon');
+            if (!sidebar || !workspace) return;
+
+            const collapsed = typeof forceCollapsed === 'boolean'
+                ? forceCollapsed
+                : !sidebar.classList.contains('collapsed');
+
+            sidebar.classList.toggle('collapsed', collapsed);
+            workspace.classList.toggle('sidebar-collapsed', collapsed);
+            const topbar = document.querySelector('.workspace-topbar');
+            if (topbar) topbar.classList.toggle('sidebar-collapsed', collapsed);
+            if (icon) {
+                icon.className = collapsed
+                    ? 'fa-solid fa-chevron-right'
+                    : 'fa-solid fa-chevron-left';
+            }
+            localStorage.setItem('cde_sidebar_collapsed', collapsed ? '1' : '0');
+        }
+
+        function applySavedSidebarState() {
+            if (window.innerWidth <= 768) return;
+            const collapsed = localStorage.getItem('cde_sidebar_collapsed') === '1';
+            toggleSidebarCollapse(collapsed);
+        }
+
+        function toggleAccountMenu(forceOpen) {
+            const menu = document.getElementById('accountMenu');
+            if (!menu) return;
+            const open = typeof forceOpen === 'boolean'
+                ? forceOpen
+                : menu.classList.contains('hidden');
+            menu.classList.toggle('hidden', !open);
+        }
+
+        document.addEventListener('click', function (event) {
+            const menu = document.getElementById('accountMenu');
+            const button = document.getElementById('accountMenuButton');
+            if (menu && button && !menu.classList.contains('hidden')
+                && !menu.contains(event.target) && !button.contains(event.target)) {
+                toggleAccountMenu(false);
+            }
+        });
+
         function setTheme(theme) {
             const body = document.body;
             const html = document.documentElement;
@@ -818,14 +1690,14 @@
                 body.classList.remove('light');
                 body.classList.add('dark');
                 html.classList.add('dark');
-                icon.className = 'fa-solid fa-sun text-amber-400 text-sm';
-                text.innerText = 'Chế độ Sáng';
+                if (icon) icon.className = 'fa-solid fa-sun text-amber-400 text-sm';
+                if (text) text.innerText = 'Chế độ Sáng';
             } else {
                 body.classList.remove('dark');
                 body.classList.add('light');
                 html.classList.remove('dark');
-                icon.className = 'fa-solid fa-moon text-slate-700 text-sm';
-                text.innerText = 'Chế độ Tối';
+                if (icon) icon.className = 'fa-solid fa-moon text-slate-700 text-sm';
+                if (text) text.innerText = 'Chế độ Tối';
             }
             localStorage.setItem('cde_theme', theme);
         }
@@ -942,6 +1814,27 @@
                 badge.innerHTML = `<span class="status-dot status-offline"></span> Storage (Offline)`;
                 badge.className = "text-[10px] px-2.5 py-1 rounded-full bg-rose-950/80 text-rose-300 border border-rose-500/30 flex items-center gap-1.5 font-medium";
             }
+        }
+
+        const promoHeadlineWord = document.querySelector('.promo-headline-word');
+        if (promoHeadlineWord) {
+            const promoWords = ['Design.', 'Coordinate.', 'Collaborate.'];
+            let promoWordIndex = 0;
+
+            window.setInterval(() => {
+                promoHeadlineWord.classList.add('is-leaving');
+
+                window.setTimeout(() => {
+                    promoWordIndex = (promoWordIndex + 1) % promoWords.length;
+                    promoHeadlineWord.textContent = promoWords[promoWordIndex];
+                    promoHeadlineWord.classList.remove('is-leaving');
+                    promoHeadlineWord.classList.add('is-entering');
+                    void promoHeadlineWord.offsetWidth;
+                    window.requestAnimationFrame(() => {
+                        promoHeadlineWord.classList.remove('is-entering');
+                    });
+                }, 440);
+            }, 3800);
         }
     </script>
 </body>
