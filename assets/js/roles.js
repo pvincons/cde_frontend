@@ -11,8 +11,8 @@ function applyRolePermissionsUI(userRole) {
 
     // 2. DESIGNER: 
     if (role === 'DESIGNER') {
-        lockCardItem('cardDataDoc', 'footerDataDoc', 'iconDataDoc');
-        lockCardItem('cardManagement', 'footerManagement', 'iconManagement');
+        lockCardItem('cardDataDoc');
+        lockCardItem('cardManagement');
         lockButtonItem('btnRevitServer', 'iconRevitServer');
     }
 
@@ -23,15 +23,14 @@ function applyRolePermissionsUI(userRole) {
 
     // 4. CONTRACTOR: 
     if (role === 'CONTRACTOR') {
-        lockCardItem('cardDataDoc', 'footerDataDoc', 'iconDataDoc');
+        lockCardItem('cardDataDoc');
         lockButtonItem('btnRevitServer', 'iconRevitServer');
         lockButtonItem('btnClashDetection', 'iconClashDetection');
     }
 }
 
-function lockCardItem(cardId, footerId, iconId) {
+function lockCardItem(cardId) {
     const card = document.getElementById(cardId);
-    const icon = document.getElementById(iconId);
 
     if (card) {
         card.style.opacity = '0.75';
@@ -40,16 +39,20 @@ function lockCardItem(cardId, footerId, iconId) {
         card.style.cursor = 'not-allowed';
         card.removeAttribute('href');
         card.setAttribute('title', 'Khu vực giới hạn theo phân quyền dự án ISO 19650');
+        setPermissionLockIcon(card.querySelector('.feature-status i'));
     }
+}
 
-    if (icon) {
-        icon.className = 'fa-solid fa-lock text-sm text-amber-400 animate-pulse';
-    }
+function setPermissionLockIcon(icon) {
+    if (!icon) return;
+    icon.className = 'fa-solid fa-lock feature-lock-indicator';
+    icon.setAttribute('role', 'img');
+    icon.setAttribute('aria-label', 'Không có quyền truy cập');
 }
 
 function lockButtonItem(btnId, iconId) {
     const btn = document.getElementById(btnId);
-    const icon = document.getElementById(iconId);
+    const icon = document.getElementById(iconId) || (btn && btn.querySelector('.feature-status i'));
 
     if (btn) {
         btn.style.opacity = '0.75';
@@ -62,7 +65,5 @@ function lockButtonItem(btnId, iconId) {
         btn.setAttribute('title', 'Khu vực giới hạn theo phân quyền dự án ISO 19650');
     }
 
-    if (icon) {
-        icon.className = 'fa-solid fa-lock text-[10px] text-amber-400 animate-pulse';
-    }
+    setPermissionLockIcon(icon);
 }

@@ -16,6 +16,36 @@ let currentUserAssignedProjects = [];
 let isUserAdmin = false;
 let currentActiveUserFullName = 'TRẦN HOÀNG PHƯỚC';
 
+function updateMirAccountMenu(userData = {}) {
+    const nameElement = document.getElementById('mirAccountName');
+    const emailElement = document.getElementById('mirAccountEmail');
+    const avatarElement = document.getElementById('mirAccountAvatar');
+    if (!nameElement || !emailElement || !avatarElement) return;
+
+    const displayName = userData.fullName || userData.name || userData.username || currentActiveUserFullName;
+    const nameParts = String(displayName).trim().split(/\s+/).filter(Boolean);
+    const initials = (nameParts.length > 1
+        ? nameParts.slice(0, 2).map(part => part[0]).join('')
+        : String(displayName).slice(0, 2)).toUpperCase() || 'PV';
+
+    nameElement.textContent = displayName;
+    emailElement.textContent = userData.company || userData.email || userData.username || 'PV INCONS';
+    avatarElement.textContent = initials;
+
+    const avatarPath = String(userData.avatarLink || '').trim();
+    if (!avatarPath) return;
+    const avatarUrl = /^(https?:|data:)/i.test(avatarPath)
+        ? avatarPath
+        : `${CONFIG.CDE_API}/${avatarPath.replace(/^\/+/, '').replace(/^assets\/data\/avatar\//, 'avatar/')}`;
+    const avatarImage = new Image();
+    avatarImage.src = avatarUrl;
+    avatarImage.alt = '';
+    avatarImage.onerror = () => {
+        avatarElement.textContent = initials;
+    };
+    avatarElement.replaceChildren(avatarImage);
+}
+
 let currentCredentialId = '';
 let vnptSessionReady = false;
 let fileTypeChartInstance = null;
@@ -65,9 +95,77 @@ function closeAllModals() {
     if (accountModal && !accountModal.classList.contains('hidden')) {
         toggleAccountModal(false);
     }
+    toggleMirPasswordModal(false);
     ['issuesModal', 'isoRenameModal', 'metadataModal', 'viewModal', 'documentPreviewModal', 'otpSignModal', 'gateModal', 'namingModal', 'uploadModal', 'projectDeadlineModal'].forEach(id => {
         closeModal(id);
     });
+}
+
+function toggleMirPasswordModal(show) {
+    const modal = document.getElementById('mirPasswordModal');
+    const form = document.getElementById('mirPasswordForm');
+    if (!modal || !form) return;
+
+    modal.classList.toggle('active', show);
+    if (show) {
+        document.getElementById('mirNewPassword').focus();
+    } else {
+        form.reset();
+        const message = document.getElementById('mirPasswordMessage');
+        message.textContent = '';
+        message.style.display = 'none';
+    }
+}
+
+async function submitMirPasswordChange(event) {
+    event.preventDefault();
+    const newPassword = document.getElementById('mirNewPassword').value.trim();
+    const confirmPassword = document.getElementById('mirConfirmPassword').value.trim();
+    const message = document.getElementById('mirPasswordMessage');
+    const submitButton = document.getElementById('mirPasswordSubmit');
+
+    if (newPassword !== confirmPassword) {
+        message.textContent = 'Mật khẩu xác nhận không khớp.';
+        message.style.display = 'block';
+        return;
+    }
+
+    const token = localStorage.getItem('access_token');
+    if (!token) {
+        message.textContent = 'Phiên đăng nhập đã hết hạn. Vui lòng đăng nhập lại.';
+        message.style.display = 'block';
+        return;
+    }
+
+    submitButton.disabled = true;
+    submitButton.textContent = 'Đang cập nhật...';
+    message.textContent = '';
+    message.style.display = 'none';
+    try {
+        const response = await fetch(`${DATA_SERVER_API}/api/change-password`, {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+                'Authorization': `Bearer ${token}`
+            },
+            body: JSON.stringify({ newPassword })
+        });
+        const result = await response.json();
+        if (!response.ok || !result.success) {
+            throw new Error(result.error || 'Đổi mật khẩu thất bại. Vui lòng thử lại.');
+        }
+
+        toggleMirPasswordModal(false);
+        showToast('Đổi mật khẩu thành công.');
+    } catch (error) {
+        message.textContent = error instanceof Error
+            ? error.message
+            : 'Không thể kết nối đến hệ thống máy chủ.';
+        message.style.display = 'block';
+    } finally {
+        submitButton.disabled = false;
+        submitButton.textContent = 'Cập nhật';
+    }
 }
 
 async function handleLogout() {
@@ -117,7 +215,7 @@ function navBottomAction(action, btn) {
         openModal('uploadModal');
     } else if (action === 'profile') {
         closeAllModals();
-        toggleAccountModal(true);
+        toggleAccountMenu();
     }
     syncBottomNavActive();
 }
@@ -125,7 +223,7 @@ function navBottomAction(action, btn) {
 /* Trạng thái "active" của bottom bar luôn bám theo panel đang MỞ THẬT:
    - Thư mục   -> sidebar có class mobile-open
    - Tải lên   -> uploadModal có class active
-   - Tài khoản -> accountModal đang hiển thị
+   - Tài khoản -> menu tài khoản hoặc accountModal đang hiển thị
    Không có panel nào mở thì không nút nào sáng (không còn tự chọn "Tài khoản"). */
 function syncBottomNavActive() {
     const isShown = (id) => {
@@ -134,10 +232,11 @@ function syncBottomNavActive() {
     };
     const sidebar = document.getElementById('sidebar');
     const uploadModal = document.getElementById('uploadModal');
+    const accountMenu = document.getElementById('mirAccountMenu');
     const openState = {
         tree: !!(sidebar && sidebar.classList.contains('mobile-open')),
         upload: !!(uploadModal && uploadModal.classList.contains('active')),
-        profile: isShown('accountModal')
+        profile: isShown('accountModal') || !!(accountMenu && !accountMenu.classList.contains('hidden'))
     };
     document.querySelectorAll('.bottom-nav-item[data-nav]').forEach(el => {
         el.classList.toggle('active', !!openState[el.dataset.nav]);
@@ -155,6 +254,7 @@ function queueBottomNavSync() {
 }
 
 document.addEventListener('DOMContentLoaded', () => {
+    updateMirAccountMenu(JSON.parse(localStorage.getItem('currentUser') || '{}'));
     syncBottomNavActive();
     // Mở/đóng sidebar, modal (kể cả accountModal do account-modal.js tạo) -> tự cập nhật lại bottom bar
     new MutationObserver(queueBottomNavSync).observe(document.body, {
@@ -163,6 +263,30 @@ document.addEventListener('DOMContentLoaded', () => {
         childList: true,
         subtree: true
     });
+});
+
+function toggleAccountMenu(forceOpen) {
+    const menu = document.getElementById('mirAccountMenu');
+    if (!menu) return;
+    const open = typeof forceOpen === 'boolean' ? forceOpen : menu.classList.contains('hidden');
+    menu.classList.toggle('hidden', !open);
+    document.querySelectorAll('.mir-account-trigger, .bottom-nav-item[data-nav="profile"]')
+        .forEach(button => button.setAttribute('aria-expanded', String(open)));
+    queueBottomNavSync();
+}
+
+document.addEventListener('click', event => {
+    const menu = document.getElementById('mirAccountMenu');
+    if (!menu || menu.classList.contains('hidden')) return;
+    const triggers = document.querySelectorAll('.mir-account-trigger, .bottom-nav-item[data-nav="profile"]');
+    const clickedTrigger = Array.from(triggers).some(trigger => trigger.contains(event.target));
+    if (!menu.contains(event.target) && !clickedTrigger) toggleAccountMenu(false);
+});
+
+document.addEventListener('keydown', event => {
+    if (event.key !== 'Escape') return;
+    toggleAccountMenu(false);
+    toggleMirPasswordModal(false);
 });
 
 function showToast(message) {
@@ -215,6 +339,7 @@ function toggleNamingCard() {
 
 async function loadUserPermissions() {
     const userSession = JSON.parse(localStorage.getItem('currentUser') || '{}');
+    updateMirAccountMenu(userSession);
     currentUserRole = (userSession.role || '').toUpperCase();
     currentUserPermission = (userSession.permission || currentUserRole).toUpperCase();
     isUserAdmin = currentUserRole === 'ADMIN' || currentUserPermission === 'ADMIN';
@@ -232,6 +357,7 @@ async function loadUserPermissions() {
         const result = await response.json();
         const profile = result.user;
         if (profile && profile.username === userSession.username) {
+            updateMirAccountMenu({ ...userSession, ...profile });
             if (profile.projects) projectsStr = profile.projects;
             if (profile.permission) currentUserPermission = profile.permission.toUpperCase();
             if (profile.role) currentUserRole = profile.role.toUpperCase();
@@ -1038,27 +1164,27 @@ function nodeNameEqualsOrContains(pathUpper, container) {
 function getFileTypeIcon(fileName) {
     const extension = fileName.includes('.') ? fileName.split('.').pop().toLowerCase() : '';
     const iconByExtension = {
-        pdf: { icon: 'fa-file-pdf', color: '#ef4444', label: 'PDF' },
-        ifc: { icon: 'fa-cube', color: '#34d399', label: 'IFC' },
-        xml: { icon: 'fa-file-code', color: '#f97316', label: 'XML' },
-        xls: { icon: 'fa-file-excel', color: '#22c55e', label: 'Excel' },
-        xlsx: { icon: 'fa-file-excel', color: '#22c55e', label: 'Excel' },
-        csv: { icon: 'fa-file-csv', color: '#22c55e', label: 'CSV' },
-        doc: { icon: 'fa-file-word', color: '#3b82f6', label: 'Word' },
-        docx: { icon: 'fa-file-word', color: '#3b82f6', label: 'Word' },
-        dwg: { icon: 'fa-compass-drafting', color: '#a78bfa', label: 'DWG' },
-        dxf: { icon: 'fa-compass-drafting', color: '#a78bfa', label: 'DXF' },
-        rvt: { icon: 'fa-cubes', color: '#f97316', label: 'Revit' },
-        jpg: { icon: 'fa-file-image', color: '#e879f9', label: 'Ảnh' },
-        jpeg: { icon: 'fa-file-image', color: '#e879f9', label: 'Ảnh' },
-        png: { icon: 'fa-file-image', color: '#e879f9', label: 'Ảnh' },
-        zip: { icon: 'fa-file-zipper', color: '#fbbf24', label: 'Tệp nén' },
-        rar: { icon: 'fa-file-zipper', color: '#fbbf24', label: 'Tệp nén' },
-        txt: { icon: 'fa-file-lines', color: '#94a3b8', label: 'Văn bản' },
-        json: { icon: 'fa-file-code', color: '#fbbf24', label: 'JSON' }
+        pdf: { icon: 'fa-file-pdf', label: 'PDF' },
+        ifc: { icon: 'fa-cube', label: 'IFC' },
+        xml: { icon: 'fa-file-code', label: 'XML' },
+        xls: { icon: 'fa-file-excel', label: 'Excel' },
+        xlsx: { icon: 'fa-file-excel', label: 'Excel' },
+        csv: { icon: 'fa-file-csv', label: 'CSV' },
+        doc: { icon: 'fa-file-word', label: 'Word' },
+        docx: { icon: 'fa-file-word', label: 'Word' },
+        dwg: { icon: 'fa-compass-drafting', label: 'DWG' },
+        dxf: { icon: 'fa-compass-drafting', label: 'DXF' },
+        rvt: { icon: 'fa-cubes', label: 'Revit' },
+        jpg: { icon: 'fa-file-image', label: 'Ảnh' },
+        jpeg: { icon: 'fa-file-image', label: 'Ảnh' },
+        png: { icon: 'fa-file-image', label: 'Ảnh' },
+        zip: { icon: 'fa-file-zipper', label: 'Tệp nén' },
+        rar: { icon: 'fa-file-zipper', label: 'Tệp nén' },
+        txt: { icon: 'fa-file-lines', label: 'Văn bản' },
+        json: { icon: 'fa-file-code', label: 'JSON' }
     };
-    const fileType = iconByExtension[extension] || { icon: 'fa-file', color: '#94a3b8', label: 'Tệp' };
-    return `<span class="icon-file" title="${fileType.label}" aria-label="${fileType.label}" style="display:inline-flex; align-items:center; justify-content:center; width:18px; color:${fileType.color};"><i class="fa-solid ${fileType.icon}" aria-hidden="true"></i></span>`;
+    const fileType = iconByExtension[extension] || { icon: 'fa-file', label: 'Tệp' };
+    return `<span class="icon-file" title="${fileType.label}" aria-label="${fileType.label}"><i class="fa-solid ${fileType.icon}" aria-hidden="true"></i></span>`;
 }
 
 function createTreeNodeElement(node) {
