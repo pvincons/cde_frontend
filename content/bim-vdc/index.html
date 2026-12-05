@@ -414,7 +414,7 @@
                                     class="block text-[9px] sm:text-[10px] text-slate-500 dark:text-slate-400 uppercase font-bold tracking-wider mb-0.5">Host
                                     Domain</span>
                                 <span
-                                    class="text-[10px] sm:text-xs font-mono font-bold text-blue-600 dark:text-blue-400 truncate block">revit.pvincons.cloud</span>
+                                    class="text-[10px] sm:text-xs font-mono font-bold text-blue-600 dark:text-blue-400 truncate block">revit.pvincons.com</span>
                             </div>
                             <div
                                 class="p-3 rounded-2xl bg-slate-100/80 dark:bg-slate-900/60 border border-slate-200/80 dark:border-slate-800/80 text-center backdrop-blur-md">
@@ -466,7 +466,7 @@
                                     <li>Mở <strong>Autodesk Revit 2027</strong> &gt; Chọn <strong>Open Project</strong>
                                         &gt; Chọn tab <strong>Revit Server</strong>.</li>
                                     <li>Nhập Accelerator / Server <code
-                                            class="text-blue-600 dark:text-blue-300 bg-slate-200/80 dark:bg-slate-800 px-1.5 py-0.5 rounded font-mono">revit.pvincons.cloud</code>
+                                            class="text-blue-600 dark:text-blue-300 bg-slate-200/80 dark:bg-slate-800 px-1.5 py-0.5 rounded font-mono">revit.pvincons.com</code>
                                         để tạo file Local.</li>
                                 </ol>
                             </div>
@@ -475,7 +475,7 @@
 
                     <div class="pt-5 relative z-10">
                         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                            <a href="http://revit.pvincons.cloud/RevitServerAdmin2027" target="_blank"
+                            <a href="http://revit.pvincons.com/RevitServerAdmin2027" target="_blank"
                                 id="btnRevitServer"
                                 class="btn-glow py-3.5 px-4 rounded-2xl text-white font-bold text-xs tracking-wider flex items-center justify-center gap-2 text-center group">
                                 <i class="fa-solid fa-server text-sm group-hover:scale-110 transition-transform"></i>
@@ -715,7 +715,7 @@
         const isLocalHost = window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1';
         const DATA_SERVER_API = isLocalHost
             ? 'http://localhost:3000'
-            : localStorage.getItem('cde_api_url') || 'https://api.pvincons.cloud';
+            : localStorage.getItem('cde_api_url') || 'https://api.pvincons.com';
 
         document.addEventListener('DOMContentLoaded', function () {
             const savedTheme = localStorage.getItem('cde_theme') || 'dark';

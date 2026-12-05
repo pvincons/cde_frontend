@@ -148,7 +148,7 @@ td{word-break:break-word;padding:2px 0}
  var q=new URLSearchParams(location.search),f=q.get('file')||q.get('url')||q.get('src')||q.get('path')||'',o=null;
  try{if(/^https?:\/\//i.test(f))o=new URL(f).origin}catch(e){}
  var local=['localhost','127.0.0.1'].indexOf(location.hostname)>-1;
- var def=local?'http://localhost:3000':'https://api.pvincons.cloud',cand=(q.get('api')||o||localStorage.getItem('cde_api_url')||def).replace(/\/+$/,'');
+ var def=local?'http://localhost:3000':'https://api.pvincons.com',cand=(q.get('api')||o||localStorage.getItem('cde_api_url')||def).replace(/\/+$/,'');
  var okO=function(u){try{var h=new URL(u);return (h.protocol==='https:'||local)&&(h.origin===location.origin||/(^|\.)pvincons\.cloud$/.test(h.hostname)||(local&&(h.hostname==='localhost'||h.hostname==='127.0.0.1')))}catch(e){return false}};
  var api=okO(cand)?cand:def;
  window.API=api;
